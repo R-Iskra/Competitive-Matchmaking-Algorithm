@@ -147,7 +147,7 @@ Std dev of match times: 3.0906 ms
  
 See [BENCHMARKS.md](BENCHMARKS.md) for full benchmark results across versions.
  
-The current implementation uses a linear scan to build the candidate pool for each seed, giving O(N) per seed, O(N<sup>2</sup>) per match attempt, and O(N<sup>3</sup>) overall. This performs well at the 10,000 and 100,000 players. At 1,000,000 players the linear scan does not complete in a reasonable time, confirming the O(N<sup>3</sup>) and the need for more efficient candidate search.
+The current implementation uses a linear scan to build the candidate pool for each seed, giving O(N) per seed, O(N<sup>2</sup>) per match attempt, and O(N<sup>3</sup>) overall. This performs well at 10,000 and 100,000 players. At 1,000,000 players the linear scan does not complete in a reasonable time, confirming the O(N<sup>3</sup>) and the need for more efficient candidate search.
  
 A planned v2.0 will replace the linear scan with a `TreeMap` sorted by SR, reducing candidate lookup to O(log N) and overall complexity to O(N<sup>2</sup> log N).
  
